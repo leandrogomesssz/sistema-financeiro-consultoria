@@ -1,0 +1,3006 @@
+<!DOCTYPE html>
+<!-- saved from url=(0188)https://www.genspark.ai/api/code_sandbox_light/preview/7538c423-d489-48e4-85c5-4705d075ce3d/index.html?client_token=aWRfOHJjdTVoZ3J1bWY0Y2U4NzdfMTc1NzUzNjM2MDE1M18wLjEwNzAwMzYwOTE0NzY3MjI2 -->
+<html lang="pt-BR"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema Financeiro - Consultoria</title>
+    <link href="./index_files/all.min.css" rel="stylesheet">
+    <script src="./index_files/chart.js.transferir"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        .container {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        .sidebar {
+            width: 250px;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 20px;
+            box-shadow: 2px 0 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .logo {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 20px 0;
+            border-bottom: 2px solid #f0f0f0;
+        }
+
+        .logo h2 {
+            color: #333;
+            font-size: 22px;
+            margin-bottom: 5px;
+        }
+
+        .logo p {
+            color: #666;
+            font-size: 14px;
+        }
+
+        .menu-item {
+            display: flex;
+            align-items: center;
+            padding: 12px 15px;
+            margin: 5px 0;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            color: #555;
+        }
+
+        .menu-item:hover {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            transform: translateX(5px);
+        }
+
+        .menu-item.active {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+        }
+
+        .menu-item i {
+            margin-right: 10px;
+            width: 20px;
+        }
+
+        .main-content {
+            flex: 1;
+            padding: 30px;
+            overflow-y: auto;
+        }
+
+        .header {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 20px 30px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            display: flex;
+            justify-content: between;
+            align-items: center;
+        }
+
+        .profile-selector {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .profile-selector select {
+            padding: 10px 15px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            background: white;
+            color: #333;
+            font-size: 14px;
+            cursor: pointer;
+            min-width: 200px;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+            text-align: center;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-success {
+            background: linear-gradient(135deg, #4CAF50, #45a049);
+            color: white;
+        }
+
+        .btn-danger {
+            background: linear-gradient(135deg, #f44336, #d32f2f);
+            color: white;
+        }
+
+        .btn-warning {
+            background: linear-gradient(135deg, #ff9800, #f57c00);
+            color: white;
+        }
+
+        .btn-sm {
+            padding: 5px 10px;
+            font-size: 12px;
+        }
+
+        .content-section {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            display: none;
+        }
+
+        .content-section.active {
+            display: block;
+        }
+
+        .cards-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .card {
+            background: white;
+            padding: 15px;
+            border-radius: 10px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+            border-left: 4px solid #667eea;
+            min-height: 120px;
+        }
+
+        .card h3 {
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 16px;
+        }
+
+        .card-value {
+            font-size: 20px;
+            font-weight: bold;
+            margin: 8px 0;
+        }
+
+        .card-value.positive {
+            color: #4CAF50;
+        }
+
+        .card-value.negative {
+            color: #f44336;
+        }
+
+        .card-actions {
+            display: flex;
+            gap: 8px;
+            margin-top: 10px;
+        }
+
+        .profile-card {
+            background: white;
+            padding: 15px;
+            border-radius: 10px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+            margin-bottom: 15px;
+            border-left: 4px solid #667eea;
+        }
+
+        .profile-info h4 {
+            color: #333;
+            margin-bottom: 5px;
+        }
+
+        .profile-info p {
+            color: #666;
+            font-size: 14px;
+            margin: 2px 0;
+        }
+
+        .table-container {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .table-header {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .filters {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .filter-group {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .filter-group label {
+            font-size: 12px;
+            color: #666;
+            font-weight: 500;
+        }
+
+        .filter-group select,
+        .filter-group input {
+            padding: 8px 12px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 14px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+        }
+
+        th {
+            background: #f8f9fa;
+            font-weight: 600;
+            color: #333;
+            cursor: pointer;
+        }
+
+        th:hover {
+            background: #e9ecef;
+        }
+
+        .status-badge {
+            padding: 4px 8px;
+            border-radius: 12px;
+            font-size: 11px;
+            font-weight: 500;
+        }
+
+        .status-pendente {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .status-conciliada {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+        }
+
+        .modal-content {
+            background-color: white;
+            margin: 5% auto;
+            padding: 30px;
+            border-radius: 15px;
+            width: 90%;
+            max-width: 500px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #f0f0f0;
+        }
+
+        .close {
+            color: #aaa;
+            font-size: 24px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .close:hover {
+            color: #000;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 500;
+            color: #333;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 14px;
+        }
+
+        .form-group.inline {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .form-group.inline input {
+            width: auto;
+        }
+
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .dashboard-card {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+            border-left: 4px solid #667eea;
+        }
+
+        .dashboard-card h3 {
+            color: #333;
+            margin-bottom: 15px;
+            font-size: 16px;
+        }
+
+        .dashboard-value {
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .dashboard-change {
+            font-size: 12px;
+            color: #666;
+        }
+
+        .chart-container {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+            margin-bottom: 20px;
+            height: 400px;
+            position: relative;
+        }
+
+        .chart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .chart-filters {
+            display: flex;
+            gap: 10px;
+        }
+
+        .insights-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .insight-card {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+            border-left: 4px solid #ff9800;
+        }
+
+        .insight-card.urgent {
+            border-left-color: #f44336;
+        }
+
+        .insight-card.success {
+            border-left-color: #4CAF50;
+        }
+
+        .insight-title {
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 16px;
+            font-weight: 600;
+        }
+
+        .insight-description {
+            color: #666;
+            font-size: 14px;
+            line-height: 1.5;
+            margin-bottom: 15px;
+        }
+
+        .insight-action {
+            padding: 8px 15px;
+            background: #667eea;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 12px;
+        }
+
+        .budget-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px;
+            background: white;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        .budget-info h4 {
+            color: #333;
+            margin-bottom: 5px;
+        }
+
+        .budget-progress {
+            width: 100%;
+            height: 8px;
+            background: #f0f0f0;
+            border-radius: 4px;
+            margin: 8px 0;
+            overflow: hidden;
+        }
+
+        .budget-bar {
+            height: 100%;
+            border-radius: 4px;
+            transition: width 0.3s ease;
+        }
+
+        .budget-bar.safe {
+            background: linear-gradient(90deg, #4CAF50, #45a049);
+        }
+
+        .budget-bar.warning {
+            background: linear-gradient(90deg, #ff9800, #f57c00);
+        }
+
+        .budget-bar.danger {
+            background: linear-gradient(90deg, #f44336, #d32f2f);
+        }
+
+        .report-section {
+            margin-bottom: 30px;
+        }
+
+        .report-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .report-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .report-card {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+
+        .report-card h4 {
+            color: #666;
+            font-size: 12px;
+            margin-bottom: 8px;
+        }
+
+        .report-card .value {
+            font-size: 18px;
+            font-weight: bold;
+            color: #333;
+        }
+
+        .form-row {
+            display: flex;
+            gap: 10px;
+            align-items: end;
+        }
+
+        .form-row .form-group {
+            flex: 1;
+        }
+
+        .add-btn {
+            background: #28a745;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            padding: 10px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                flex-direction: column;
+            }
+            
+            .sidebar {
+                width: 100%;
+                padding: 15px;
+            }
+            
+            .main-content {
+                padding: 15px;
+            }
+            
+            .filters {
+                flex-direction: column;
+            }
+            
+            .dashboard-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="sidebar">
+            <div class="logo">
+                <h2><i class="fas fa-chart-line"></i> FinanceControl</h2>
+                <p>Consultoria Financeira</p>
+            </div>
+            
+            <div class="menu">
+                <div class="menu-item" onclick="showSection(&#39;perfil&#39;)" style="display: none;">
+                    <i class="fas fa-user"></i> Perfil
+                </div>
+                <div class="menu-item" onclick="showSection(&#39;dashboard&#39;)">
+                    <i class="fas fa-tachometer-alt"></i> Dashboard
+                </div>
+                <div class="menu-item" onclick="showSection(&#39;transacoes&#39;)">
+                    <i class="fas fa-exchange-alt"></i> Transações
+                </div>
+                <div class="menu-item" onclick="showSection(&#39;orcamento&#39;)">
+                    <i class="fas fa-calculator"></i> Orçamento
+                </div>
+                <div class="menu-item" onclick="showSection(&#39;compartilhamento&#39;)">
+                    <i class="fas fa-share-alt"></i> Compartilhamento
+                </div>
+                <div class="menu-item" onclick="showSection(&#39;relatorios&#39;)">
+                    <i class="fas fa-chart-bar"></i> Relatórios
+                </div>
+                <div class="menu-item" onclick="showSection(&#39;analises&#39;)">
+                    <i class="fas fa-analytics"></i> Análises
+                </div>
+                <div class="menu-item" onclick="showSection(&#39;insights&#39;)">
+                    <i class="fas fa-lightbulb"></i> Insights
+                </div>
+            </div>
+        </div>
+
+        <div class="main-content">
+            <div class="header">
+                            <div style="background: #e7f3ff; padding: 15px; border-radius: 8px; border-left: 4px solid #007bff;">
+                                <strong>🏠 Área Pessoal</strong> - Leandro Gomes
+                                <div style="font-size: 12px; margin-top: 5px; color: #666;">
+                                    Gerencie suas finanças pessoais • Dados privados e seguros
+                                </div>
+                            </div>
+                        </div>
+
+            <!-- PERFIL -->
+            <div id="perfil" class="content-section">
+                <h2>Gestão de Perfis</h2>
+                <div id="profileCards" class="cards-container">
+                    <!-- Perfis serão carregados aqui -->
+                </div>
+            </div>
+
+            <!-- DASHBOARD -->
+            <div id="dashboard" class="content-section active">
+                <h2>Dashboard Financeiro</h2>
+                
+                <div class="dashboard-grid">
+                    <div class="dashboard-card">
+                        <h3>Entradas Previstas</h3>
+                        <div class="dashboard-value positive" id="entradasPrevistas">R$ 0,00</div>
+                        <div class="dashboard-change">Este mês</div>
+                    </div>
+                    <div class="dashboard-card">
+                        <h3>Saídas Previstas</h3>
+                        <div class="dashboard-value negative" id="saidasPrevistas">R$ 0,00</div>
+                        <div class="dashboard-change">Este mês</div>
+                    </div>
+                    <div class="dashboard-card">
+                        <h3>Entradas Efetivadas</h3>
+                        <div class="dashboard-value positive" id="entradasEfetivadas">R$ 0,00</div>
+                        <div class="dashboard-change">Este mês</div>
+                    </div>
+                    <div class="dashboard-card">
+                        <h3>Saídas Efetivadas</h3>
+                        <div class="dashboard-value negative" id="saidasEfetivadas">R$ 0,00</div>
+                        <div class="dashboard-change">Este mês</div>
+                    </div>
+                    <div class="dashboard-card">
+                        <h3>Saldo Projetado</h3>
+                        <div class="dashboard-value" id="saldoProjetado">R$ 0,00</div>
+                        <div class="dashboard-change">Final do mês</div>
+                    </div>
+                    <div class="dashboard-card">
+                        <h3>Saldo Atual</h3>
+                        <div class="dashboard-value" id="saldoAtual">R$ 0,00</div>
+                        <div class="dashboard-change">Hoje</div>
+                    </div>
+                    <div class="dashboard-card">
+                        <h3>Vencimentos (7 dias)</h3>
+                        <div class="dashboard-value" id="vencimentos7dias">0</div>
+                        <div class="dashboard-change">transações</div>
+                    </div>
+                </div>
+
+                <div class="chart-container">
+                    <div class="chart-header">
+                        <h3>Receitas vs Despesas</h3>
+                        <div class="chart-filters">
+                            <select id="dashboardFilter" onchange="updateDashboardChart()">
+                                <option value="all">Todas</option>
+                                <option value="realizadas">Realizadas</option>
+                                <option value="previstas">Previstas</option>
+                            </select>
+                        </div>
+                    </div>
+                    <canvas id="dashboardChart" style="height: 300px;"></canvas>
+                </div>
+
+                <div class="chart-container">
+                    <h3>Gastos por Categoria</h3>
+                    <canvas id="categoryChart" style="height: 300px;"></canvas>
+                </div>
+            </div>
+
+            <!-- TRANSAÇÕES -->
+            <div id="transacoes" class="content-section">
+                <div class="table-header">
+                    <h2>Transações Financeiras</h2>
+                    <button class="btn btn-primary" onclick="openModal(&#39;transactionModal&#39;)">+ Nova Transação</button>
+                </div>
+
+                <div class="filters">
+                    <div class="filter-group">
+                        <label>Tipo</label>
+                        <select id="filterTipo" onchange="filterTransactions()">
+                            <option value="">Todos</option>
+                            <option value="Receita">Receita</option>
+                            <option value="Despesa">Despesa</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label>Categoria</label>
+                        <select id="filterCategoria" onchange="filterTransactions()"><option value="">Todas</option><option value="Alimentação">Alimentação</option><option value="Transporte">Transporte</option><option value="Moradia">Moradia</option><option value="Saúde">Saúde</option><option value="Educação">Educação</option><option value="Lazer">Lazer</option><option value="Vestuário">Vestuário</option><option value="Investimentos">Investimentos</option><option value="Outros">Outros</option><option value="Salário">Salário</option><option value="Freelance">Freelance</option><option value="Beach Tennys">Beach Tennys</option><option value="Viagem Férias">Viagem Férias</option><option value="Pets">Pets</option></select>
+                    </div>
+                    <div class="filter-group">
+                        <label>Forma de Pagamento</label>
+                        <select id="filterFormaPagamento" onchange="filterTransactions()"><option value="">Todas</option><option value="Dinheiro">Dinheiro</option><option value="PIX">PIX</option><option value="Débito">Débito</option><option value="Crédito">Crédito</option><option value="Boleto">Boleto</option><option value="Transferência">Transferência</option></select>
+                    </div>
+                    <div class="filter-group">
+                        <label>Status</label>
+                        <select id="filterStatus" onchange="filterTransactions()">
+                            <option value="">Todos</option>
+                            <option value="Pendente">Pendente</option>
+                            <option value="Conciliada">Conciliada</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label>Data Início</label>
+                        <input type="date" id="filterDataInicio" onchange="filterTransactions()">
+                    </div>
+                    <div class="filter-group">
+                        <label>Data Fim</label>
+                        <input type="date" id="filterDataFim" onchange="filterTransactions()">
+                    </div>
+                    <div class="filter-group">
+                        <label>&nbsp;</label>
+                        <button class="btn btn-warning" onclick="clearFilters()">Limpar Filtros</button>
+                    </div>
+                </div>
+
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th onclick="sortTable(&#39;tipo&#39;)">Tipo <i class="fas fa-sort"></i></th>
+                                <th onclick="sortTable(&#39;descricao&#39;)">Descrição <i class="fas fa-sort"></i></th>
+                                <th onclick="sortTable(&#39;categoria&#39;)">Categoria <i class="fas fa-sort"></i></th>
+                                <th onclick="sortTable(&#39;valor&#39;)">Valor <i class="fas fa-sort"></i></th>
+                                <th onclick="sortTable(&#39;formaPagamento&#39;)">Forma de Pagamento <i class="fas fa-sort"></i></th>
+                                <th onclick="sortTable(&#39;dataPrevista&#39;)">Data Prevista <i class="fas fa-sort"></i></th>
+                                <th onclick="sortTable(&#39;dataRealizada&#39;)">Data Realizada <i class="fas fa-sort"></i></th>
+                                <th onclick="sortTable(&#39;status&#39;)">Status <i class="fas fa-sort"></i></th>
+                                <th>Ações</th>
+                            </tr>
+                        </thead>
+                        <tbody id="transactionsBody">
+                            <!-- Transações serão carregadas aqui -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- ORÇAMENTO -->
+            <div id="orcamento" class="content-section">
+                <div class="table-header">
+                    <h2>Orçamento por Categoria</h2>
+                    <button class="btn btn-primary" onclick="openModal(&#39;budgetModal&#39;)">+ Definir Orçamento</button>
+                </div>
+
+                <div id="budgetItems">
+                    <!-- Itens do orçamento serão carregados aqui -->
+                </div>
+            </div>
+
+            <!-- COMPARTILHAMENTO -->
+            <div id="compartilhamento" class="content-section">
+                <h2>Gestão de Acessos de Clientes</h2>
+                
+                <div class="dashboard-card">
+                    <h3>📧 Acessos de Clientes Enviados</h3>
+                    <p>Gerencie os acessos enviados para seus clientes via email.</p>
+                    <div id="sentAccessList" style="margin-top: 20px;">
+                        <!-- Lista de acessos enviados será carregada aqui -->
+                    </div>
+                </div>
+
+                <div class="dashboard-card" style="margin-top: 20px;">
+                    <h3>🔗 Compartilhamento Tradicional</h3>
+                    <p>Gere links diretos para compartilhar dados específicos (uso interno).</p>
+                    <div style="margin-top: 20px;">
+                        <button class="btn btn-primary" onclick="generateShareLink()">Gerar Link Direto</button>
+                        <button class="btn btn-warning" onclick="revokeShareLink()">Revogar Link</button>
+                    </div>
+                    <div id="shareInfo" style="margin-top: 20px; display: none;">
+                        <div style="background: #e7f3ff; padding: 15px; border-radius: 5px;">
+                            <strong>Link gerado:</strong>
+                            <br>
+                            <input type="text" id="shareLink" readonly="" style="width: 100%; margin-top: 5px;">
+                            <small style="color: #666;">Link direto para visualização</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- RELATÓRIOS -->
+            <div id="relatorios" class="content-section">
+                <h2>Relatórios Financeiros</h2>
+                
+                <div class="report-section">
+                    <div class="report-header">
+                        <h3>Resumo Rápido - Real vs Futuro</h3>
+                        <select id="reportPeriod" onchange="updateReports()">
+                            <option value="mes">Este Mês</option>
+                            <option value="3meses">Últimos 3 Meses</option>
+                            <option value="6meses">Últimos 6 Meses</option>
+                        </select>
+                    </div>
+                    <div class="report-cards">
+                        <div class="report-card">
+                            <h4>Total Realizado</h4>
+                            <div class="value" id="totalRealizado">R$ 0,00</div>
+                        </div>
+                        <div class="report-card">
+                            <h4>Total Previsto</h4>
+                            <div class="value" id="totalPrevisto">R$ 0,00</div>
+                        </div>
+                        <div class="report-card">
+                            <h4>Diferença</h4>
+                            <div class="value" id="diferencaTotal">R$ 0,00</div>
+                        </div>
+                        <div class="report-card">
+                            <h4>% Realizado</h4>
+                            <div class="value" id="percentualRealizado">0%</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="report-section">
+                    <h3>Para onde vai seu dinheiro (Top 5 Categorias)</h3>
+                    <div id="topCategorias">
+                        <!-- Top categorias serão carregadas aqui -->
+                    </div>
+                </div>
+
+                <div class="report-section">
+                    <h3>Este mês vs mês passado</h3>
+                    <div class="report-cards">
+                        <div class="report-card">
+                            <h4>Receitas Este Mês</h4>
+                            <div class="value positive" id="receitasEsteMes">R$ 0,00</div>
+                        </div>
+                        <div class="report-card">
+                            <h4>Receitas Mês Passado</h4>
+                            <div class="value" id="receitasMesPassado">R$ 0,00</div>
+                        </div>
+                        <div class="report-card">
+                            <h4>Despesas Este Mês</h4>
+                            <div class="value negative" id="despesasEsteMes">R$ 0,00</div>
+                        </div>
+                        <div class="report-card">
+                            <h4>Despesas Mês Passado</h4>
+                            <div class="value" id="despesasMesPassado">R$ 0,00</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="report-section">
+                    <h3>Maiores Gastos Individuais</h3>
+                    <div id="maioresGastos">
+                        <!-- Maiores gastos serão carregados aqui -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- ANÁLISES -->
+            <div id="analises" class="content-section">
+                <h2>Análises Financeiras</h2>
+                
+                <div class="insights-container">
+                    <div class="insight-card">
+                        <div class="insight-title">Tendência de Gastos</div>
+                        <div class="insight-description" id="tendenciaGastos">
+                            Calculando tendência baseada nos últimos 3 meses...
+                        </div>
+                    </div>
+                    
+                    <div class="insight-card">
+                        <div class="insight-title">Padrões Identificados</div>
+                        <div class="insight-description" id="padroesGastos">
+                            Analisando seus padrões de gastos...
+                        </div>
+                    </div>
+                    
+                    <div class="insight-card">
+                        <div class="insight-title">Projeção Mensal</div>
+                        <div class="insight-description" id="projecaoMensal">
+                            Calculando projeção baseada no ritmo atual...
+                        </div>
+                    </div>
+                    
+                    <div class="insight-card">
+                        <div class="insight-title">Saúde Financeira</div>
+                        <div class="insight-description" id="saudeFinanceira">
+                            Avaliando sua situação financeira atual...
+                        </div>
+                    </div>
+                </div>
+
+                <div class="chart-container">
+                    <h3>Evolução Mensal</h3>
+                    <canvas id="evolutionChart" style="height: 300px;"></canvas>
+                </div>
+            </div>
+
+            <!-- INSIGHTS -->
+            <div id="insights" class="content-section">
+                <h2>Insights e Alertas</h2>
+                
+                <div class="insights-container" id="alertasUrgentes">
+                    <!-- Alertas urgentes serão carregados aqui -->
+                </div>
+
+                <div class="insights-container">
+                    <div class="insight-card success">
+                        <div class="insight-title">Reserva de Emergência</div>
+                        <div class="insight-description" id="reservaEmergencia">
+                            Baseado na sua renda mensal, recomendamos manter uma reserva de emergência entre 3 a 6 meses de gastos.
+                        </div>
+                        <button class="insight-action" onclick="calcularReservaEmergencia()">Calcular Minha Reserva</button>
+                    </div>
+                    
+                    <div class="insight-card">
+                        <div class="insight-title">Planejamento para Viagens</div>
+                        <div class="insight-description" id="planejamentoViagem">
+                            Para uma viagem de R$ 3.000, economize R$ 250 por mês durante 12 meses.
+                        </div>
+                        <button class="insight-action" onclick="planejarViagem()">Planejar Viagem</button>
+                    </div>
+                    
+                    <div class="insight-card">
+                        <div class="insight-title">Sugestões de Economia</div>
+                        <div class="insight-description" id="sugestoesEconomia">
+                            Identificamos oportunidades de economia baseadas no seu histórico de gastos.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL PERFIL -->
+    <div id="profileModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="profileModalTitle">Novo Perfil</h3>
+                <span class="close" onclick="closeModal(&#39;profileModal&#39;)">×</span>
+            </div>
+            <form id="profileForm">
+                <div class="form-group">
+                    <label>Nome Completo *</label>
+                    <input type="text" id="profileNome" required="">
+                </div>
+                <div class="form-group">
+                    <label>E-mail *</label>
+                    <input type="email" id="profileEmail" required="">
+                </div>
+                <div class="form-group">
+                    <label>Telefone</label>
+                    <input type="tel" id="profileTelefone">
+                </div>
+                <div class="form-group">
+                    <label>CPF</label>
+                    <input type="text" id="profileCPF">
+                </div>
+                <div class="form-group">
+                    <label>Data de Nascimento</label>
+                    <input type="date" id="profileNascimento">
+                </div>
+                <div class="form-group">
+                    <label>Endereço</label>
+                    <input type="text" id="profileEndereco" placeholder="Rua, número, bairro, cidade">
+                </div>
+                <div class="form-group">
+                    <label>Renda Mensal</label>
+                    <input type="number" id="profileRenda" step="0.01" placeholder="0.00">
+                </div>
+                <div class="form-group">
+                    <label>Objetivos Financeiros</label>
+                    <textarea id="profileObjetivos" rows="3" placeholder="Descreva seus objetivos financeiros..."></textarea>
+                </div>
+                <div style="display: flex; gap: 10px; margin-top: 20px;">
+                    <button type="submit" class="btn btn-primary" style="flex: 1;">Salvar</button>
+                    <button type="button" class="btn btn-warning" onclick="closeModal(&#39;profileModal&#39;)">Cancelar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL CARTÕES -->
+    <div id="cardsModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Gerenciar Cartões</h3>
+                <span class="close" onclick="closeModal(&#39;cardsModal&#39;)">×</span>
+            </div>
+            <div id="cardsList">
+                <!-- Lista de cartões -->
+            </div>
+            <hr>
+            <h4>Adicionar Novo Cartão</h4>
+            <form id="cardForm">
+                <div class="form-group">
+                    <label>Nome do Cartão *</label>
+                    <input type="text" id="cardNome" required="" placeholder="Ex: Cartão Nubank">
+                </div>
+                <div class="form-group">
+                    <label>Bandeira</label>
+                    <select id="cardBandeira">
+                        <option value="Visa">Visa</option>
+                        <option value="Mastercard">Mastercard</option>
+                        <option value="Elo">Elo</option>
+                        <option value="American Express">American Express</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Limite</label>
+                    <input type="number" id="cardLimite" step="0.01" placeholder="0.00">
+                </div>
+                <div class="form-group">
+                    <label>Dia do Vencimento</label>
+                    <input type="number" id="cardVencimento" min="1" max="31" placeholder="Ex: 15">
+                </div>
+                <button type="submit" class="btn btn-primary">Adicionar Cartão</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL TRANSAÇÃO -->
+    <div id="transactionModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="transactionModalTitle">Nova Transação</h3>
+                <span class="close" onclick="closeModal(&#39;transactionModal&#39;)">×</span>
+            </div>
+            <form id="transactionForm">
+                <div class="form-group">
+                    <label>Tipo *</label>
+                    <select id="transactionTipo" required="">
+                        <option value="">Selecione...</option>
+                        <option value="Receita">Receita</option>
+                        <option value="Despesa">Despesa</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Descrição *</label>
+                    <input type="text" id="transactionDescricao" required="">
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Categoria *</label>
+                        <select id="transactionCategoria" required=""><option value="">Selecione...</option><option value="Alimentação">Alimentação</option><option value="Transporte">Transporte</option><option value="Moradia">Moradia</option><option value="Saúde">Saúde</option><option value="Educação">Educação</option><option value="Lazer">Lazer</option><option value="Vestuário">Vestuário</option><option value="Investimentos">Investimentos</option><option value="Outros">Outros</option><option value="Salário">Salário</option><option value="Freelance">Freelance</option><option value="Beach Tennys">Beach Tennys</option><option value="Viagem Férias">Viagem Férias</option><option value="Pets">Pets</option></select>
+                    </div>
+                    <button type="button" class="add-btn" onclick="addNewCategory()">+</button>
+                </div>
+                <div class="form-group">
+                    <label>Valor *</label>
+                    <input type="number" id="transactionValor" step="0.01" required="">
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Forma de Pagamento *</label>
+                        <select id="transactionFormaPagamento" required="" onchange="toggleCartao()"><option value="">Selecione...</option><option value="Dinheiro">Dinheiro</option><option value="PIX">PIX</option><option value="Débito">Débito</option><option value="Crédito">Crédito</option><option value="Boleto">Boleto</option><option value="Transferência">Transferência</option></select>
+                    </div>
+                    <button type="button" class="add-btn" onclick="addNewFormaPagamento()">+</button>
+                </div>
+                <div class="form-group" id="cartaoGroup" style="display: none;">
+                    <label>Cartão</label>
+                    <select id="transactionCartao">
+                        <option value="">Selecione o cartão...</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Data Prevista *</label>
+                    <input type="date" id="transactionDataPrevista" required="">
+                </div>
+                <div class="form-group">
+                    <label>Data Realizada</label>
+                    <input type="date" id="transactionDataRealizada" onchange="updateStatus()">
+                </div>
+                <div class="form-group inline">
+                    <input type="checkbox" id="transactionParcelas">
+                    <label>Transação parcelada</label>
+                </div>
+                <div id="parcelasGroup" style="display: none;">
+                    <div class="form-group">
+                        <label>Número de Parcelas</label>
+                        <input type="number" id="transactionNumParcelas" min="2" max="60" value="2">
+                    </div>
+                </div>
+                <div style="display: flex; gap: 10px; margin-top: 20px;">
+                    <button type="submit" class="btn btn-primary" style="flex: 1;">Salvar</button>
+                    <button type="button" class="btn btn-warning" onclick="closeModal(&#39;transactionModal&#39;)">Cancelar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL ORÇAMENTO -->
+    <div id="budgetModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Definir Orçamento</h3>
+                <span class="close" onclick="closeModal(&#39;budgetModal&#39;)">×</span>
+            </div>
+            <form id="budgetForm">
+                <div class="form-group">
+                    <label>Categoria *</label>
+                    <select id="budgetCategoria" required=""><option value="">Selecione...</option><option value="Alimentação">Alimentação</option><option value="Transporte">Transporte</option><option value="Moradia">Moradia</option><option value="Saúde">Saúde</option><option value="Educação">Educação</option><option value="Lazer">Lazer</option><option value="Vestuário">Vestuário</option><option value="Investimentos">Investimentos</option><option value="Outros">Outros</option><option value="Salário">Salário</option><option value="Freelance">Freelance</option><option value="Beach Tennys">Beach Tennys</option><option value="Viagem Férias">Viagem Férias</option><option value="Pets">Pets</option></select>
+                </div>
+                <div class="form-group">
+                    <label>Limite Mensal (R$) *</label>
+                    <input type="number" id="budgetLimite" step="0.01" required="">
+                </div>
+                <div style="display: flex; gap: 10px; margin-top: 20px;">
+                    <button type="submit" class="btn btn-primary" style="flex: 1;">Salvar</button>
+                    <button type="button" class="btn btn-warning" onclick="closeModal(&#39;budgetModal&#39;)">Cancelar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Dados globais
+        let currentProfile = null;
+        let profiles = [];
+        let transactions = [];
+        let categories = ['Alimentação', 'Transporte', 'Saúde', 'Educação', 'Lazer', 'Moradia', 'Vestuário', 'Investimentos'];
+        let formasPagamento = ['Dinheiro', 'PIX', 'Débito', 'Crédito', 'Boleto', 'Transferência'];
+        let sortDirection = {};
+        let dashboardChart = null;
+        let categoryChart = null;
+        let evolutionChart = null;
+
+        // Inicialização
+        document.addEventListener('DOMContentLoaded', function() {
+            // Verificar se há dados compartilhados na URL
+            const urlParams = new URLSearchParams(window.location.search);
+            const shareData = urlParams.get('share');
+            const clientToken = urlParams.get('client_token');
+            
+            // Verificar acesso via token do cliente
+            if (clientToken) {
+                const clientAccessData = localStorage.getItem(`client_access_${clientToken}`);
+                
+                if (clientAccessData) {
+                    try {
+                        const clientInfo = JSON.parse(clientAccessData);
+                        
+                        // Carregar dados exclusivos do cliente
+                        profiles = [clientInfo.profileData];
+                        transactions = clientInfo.transactions || [];
+                        currentProfile = clientInfo.profileId;
+                        
+                        // Carregar dados adicionais
+                        if (clientInfo.cards) {
+                            localStorage.setItem(`cards_${currentProfile}`, JSON.stringify(clientInfo.cards));
+                        }
+                        if (clientInfo.budget) {
+                            localStorage.setItem(`budget_${currentProfile}`, JSON.stringify(clientInfo.budget));
+                        }
+                        
+                        // Interface personalizada para cliente
+                        document.querySelector('.header').innerHTML = `
+                            <div style="background: #e7f3ff; padding: 15px; border-radius: 8px; border-left: 4px solid #007bff;">
+                                <strong>🏠 Área Pessoal</strong> - ${clientInfo.profileData.nome}
+                                <div style="font-size: 12px; margin-top: 5px; color: #666;">
+                                    Gerencie suas finanças pessoais • Dados privados e seguros
+                                </div>
+                            </div>
+                        `;
+                        
+                        // Esconder menu Perfil para cliente (não precisa ver gestão de perfis)
+                        const perfilMenu = document.querySelector('[onclick="showSection(\'perfil\')"]');
+                        if (perfilMenu) perfilMenu.style.display = 'none';
+                        
+                        // Ir direto para Dashboard
+                        setTimeout(() => {
+                            showSection('dashboard');
+                        }, 100);
+                        
+                    } catch (e) {
+                        alert('Token de acesso inválido ou corrompido.');
+                    }
+                } else {
+                    alert('Token de acesso não encontrado ou expirado. Entre em contato com seu consultor financeiro.');
+                }
+            }
+            // Sistema original de compartilhamento
+            else if (shareData) {
+                try {
+                    const decodedData = JSON.parse(decodeURIComponent(escape(atob(shareData))));
+                    
+                    // Carregar APENAS os dados do perfil compartilhado (sem verificação de expiração)
+                    profiles = [decodedData.profileData];
+                    transactions = decodedData.transactions;
+                    currentProfile = decodedData.profileId;
+                    
+                    // Exibir mensagem de modo compartilhamento
+                    document.querySelector('.header').innerHTML = `
+                        <div style="background: #fff3cd; padding: 15px; border-radius: 8px; border-left: 4px solid #ffc107;">
+                            <strong>Modo Compartilhamento</strong> - Visualizando dados de ${decodedData.profileData.nome}
+                        </div>
+                    `;
+                } catch (e) {
+                    console.log('Erro ao decodificar:', e);
+                    alert('Link de compartilhamento inválido: ' + e.message);
+                }
+            }
+            
+            loadData();
+            loadCategories();
+            loadFormasPagamento();
+            updateProfileSelector();
+            updateDashboard();
+        });
+
+        // Gestão de dados
+        function loadData() {
+            profiles = JSON.parse(localStorage.getItem('profiles') || '[]');
+            
+            // Adicionar perfis padrão se não existirem
+            if (profiles.length === 0) {
+                profiles = [
+                    {
+                        id: '1',
+                        nome: 'Leandro Gomes',
+                        email: 'leandro@email.com',
+                        telefone: '(11) 99999-9999',
+                        cpf: '123.456.789-00',
+                        nascimento: '1985-03-15',
+                        endereco: 'Rua das Flores, 123 - São Paulo/SP',
+                        renda: 8000,
+                        objetivos: 'Economizar para comprar um apartamento e formar uma reserva de emergência.'
+                    },
+                    {
+                        id: '2',
+                        nome: 'Aghata Bragança',
+                        email: 'aghata@email.com',
+                        telefone: '(11) 88888-8888',
+                        cpf: '987.654.321-00',
+                        nascimento: '1992-07-22',
+                        endereco: 'Av. Paulista, 456 - São Paulo/SP',
+                        renda: 6500,
+                        objetivos: 'Quitar dívidas e viajar para o exterior no próximo ano.'
+                    }
+                ];
+                localStorage.setItem('profiles', JSON.stringify(profiles));
+            }
+
+            // Carregar transações do perfil atual
+            if (currentProfile) {
+                transactions = JSON.parse(localStorage.getItem(`transactions_${currentProfile}`) || '[]');
+            }
+        }
+
+        function saveData() {
+            localStorage.setItem('profiles', JSON.stringify(profiles));
+            if (currentProfile) {
+                localStorage.setItem(`transactions_${currentProfile}`, JSON.stringify(transactions));
+            }
+        }
+
+        // Gestão de perfis
+        function updateProfileSelector() {
+            const select = document.getElementById('profileSelect');
+            select.innerHTML = '<option value="">Selecione um perfil...</option>';
+            
+            profiles.forEach(profile => {
+                const option = document.createElement('option');
+                option.value = profile.id;
+                option.textContent = profile.nome;
+                select.appendChild(option);
+            });
+
+            loadProfileCards();
+        }
+
+        function loadProfileCards() {
+            const container = document.getElementById('profileCards');
+            container.innerHTML = '';
+
+            profiles.forEach(profile => {
+                const card = document.createElement('div');
+                card.className = 'profile-card';
+                card.innerHTML = `
+                    <div class="profile-info">
+                        <h4>${profile.nome}</h4>
+                        <p><i class="fas fa-envelope"></i> ${profile.email}</p>
+                        <p><i class="fas fa-phone"></i> ${profile.telefone || 'Não informado'}</p>
+                    </div>
+                    <div class="card-actions">
+                        <button class="btn btn-primary btn-sm" onclick="viewProfile('${profile.id}')">
+                            <i class="fas fa-eye"></i> Visualizar
+                        </button>
+                        <button class="btn btn-warning btn-sm" onclick="editProfile('${profile.id}')">
+                            <i class="fas fa-edit"></i> Editar
+                        </button>
+                        <button class="btn btn-success btn-sm" onclick="manageCards('${profile.id}')">
+                            <i class="fas fa-credit-card"></i> Cartões
+                        </button>
+                        <button class="btn btn-primary btn-sm" onclick="sendClientAccess('${profile.id}')">
+                            <i class="fas fa-share-alt"></i> Enviar Acesso
+                        </button>
+                        <button class="btn btn-danger btn-sm" onclick="deleteProfile('${profile.id}')">
+                            <i class="fas fa-trash"></i> Excluir
+                        </button>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function changeProfile() {
+            const select = document.getElementById('profileSelect');
+            currentProfile = select.value;
+            
+            if (currentProfile) {
+                loadData();
+                updateTransactionsTable();
+                updateDashboard();
+                updateBudget();
+                updateReports();
+                updateAnalyses();
+                updateInsights();
+            }
+        }
+
+        function editProfile(profileId) {
+            const profile = profiles.find(p => p.id === profileId);
+            if (!profile) return;
+
+            document.getElementById('profileModalTitle').textContent = 'Editar Perfil';
+            document.getElementById('profileNome').value = profile.nome;
+            document.getElementById('profileEmail').value = profile.email;
+            document.getElementById('profileTelefone').value = profile.telefone || '';
+            document.getElementById('profileCPF').value = profile.cpf || '';
+            document.getElementById('profileNascimento').value = profile.nascimento || '';
+            document.getElementById('profileEndereco').value = profile.endereco || '';
+            document.getElementById('profileRenda').value = profile.renda || '';
+            document.getElementById('profileObjetivos').value = profile.objetivos || '';
+
+            // Adicionar atributo para identificar edição
+            document.getElementById('profileForm').dataset.editId = profileId;
+            
+            openModal('profileModal');
+        }
+
+        function viewProfile(profileId) {
+            const profile = profiles.find(p => p.id === profileId);
+            if (!profile) return;
+
+            alert(`Perfil: ${profile.nome}\nE-mail: ${profile.email}\nTelefone: ${profile.telefone || 'Não informado'}\nRenda: R$ ${formatCurrency(profile.renda || 0)}`);
+        }
+
+        function deleteProfile(profileId) {
+            if (confirm('Tem certeza que deseja excluir este perfil? Todos os dados relacionados serão perdidos.')) {
+                profiles = profiles.filter(p => p.id !== profileId);
+                saveData();
+                updateProfileSelector();
+                
+                // Se era o perfil ativo, limpar seleção
+                if (currentProfile === profileId) {
+                    currentProfile = null;
+                    document.getElementById('profileSelect').value = '';
+                    updateTransactionsTable();
+                    updateDashboard();
+                }
+            }
+        }
+
+        // Gestão de cartões
+        function manageCards(profileId) {
+            currentCardProfile = profileId;
+            loadCardsList();
+            openModal('cardsModal');
+        }
+
+        function loadCardsList() {
+            const container = document.getElementById('cardsList');
+            const cards = JSON.parse(localStorage.getItem(`cards_${currentCardProfile}`) || '[]');
+            
+            container.innerHTML = '';
+            
+            if (cards.length === 0) {
+                container.innerHTML = '<p>Nenhum cartão cadastrado.</p>';
+                return;
+            }
+
+            cards.forEach(card => {
+                const cardElement = document.createElement('div');
+                cardElement.style.cssText = 'display: flex; justify-content: space-between; align-items: center; padding: 10px; background: #f8f9fa; margin: 5px 0; border-radius: 5px;';
+                cardElement.innerHTML = `
+                    <div>
+                        <strong>${card.nome}</strong> - ${card.bandeira}<br>
+                        <small>Limite: R$ ${formatCurrency(card.limite)} | Vencimento: dia ${card.vencimento}</small>
+                    </div>
+                    <button class="btn btn-danger btn-sm" onclick="deleteCard('${card.id}')">
+                        <i class="fas fa-trash"></i>
+                    </button>
+                `;
+                container.appendChild(cardElement);
+            });
+        }
+
+        function deleteCard(cardId) {
+            const cards = JSON.parse(localStorage.getItem(`cards_${currentCardProfile}`) || '[]');
+            const updatedCards = cards.filter(c => c.id !== cardId);
+            localStorage.setItem(`cards_${currentCardProfile}`, JSON.stringify(updatedCards));
+            loadCardsList();
+            updateCartaoOptions();
+        }
+
+        // Gestão de transações
+        function updateTransactionsTable() {
+            const tbody = document.getElementById('transactionsBody');
+            tbody.innerHTML = '';
+
+            if (!currentProfile) {
+                tbody.innerHTML = '<tr><td colspan="9" style="text-align: center;">Selecione um perfil para visualizar as transações</td></tr>';
+                return;
+            }
+
+            // Aplicar filtros
+            let filteredTransactions = transactions.filter(transaction => {
+                const filterTipo = document.getElementById('filterTipo').value;
+                const filterCategoria = document.getElementById('filterCategoria').value;
+                const filterFormaPagamento = document.getElementById('filterFormaPagamento').value;
+                const filterStatus = document.getElementById('filterStatus').value;
+                const filterDataInicio = document.getElementById('filterDataInicio').value;
+                const filterDataFim = document.getElementById('filterDataFim').value;
+
+                if (filterTipo && transaction.tipo !== filterTipo) return false;
+                if (filterCategoria && transaction.categoria !== filterCategoria) return false;
+                if (filterFormaPagamento && transaction.formaPagamento !== filterFormaPagamento) return false;
+                if (filterStatus && transaction.status !== filterStatus) return false;
+                
+                const transactionDate = new Date(transaction.dataPrevista);
+                if (filterDataInicio && transactionDate < new Date(filterDataInicio)) return false;
+                if (filterDataFim && transactionDate > new Date(filterDataFim)) return false;
+
+                return true;
+            });
+
+            if (filteredTransactions.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="9" style="text-align: center;">Nenhuma transação encontrada</td></tr>';
+                return;
+            }
+
+            filteredTransactions.forEach(transaction => {
+                const row = document.createElement('tr');
+                const valorClass = transaction.tipo === 'Receita' ? 'positive' : 'negative';
+                const statusClass = transaction.status === 'Conciliada' ? 'status-conciliada' : 'status-pendente';
+                
+                row.innerHTML = `
+                    <td><span class="status-badge ${transaction.tipo === 'Receita' ? 'status-conciliada' : 'status-pendente'}">${transaction.tipo}</span></td>
+                    <td>${transaction.descricao}</td>
+                    <td>${transaction.categoria}</td>
+                    <td><span class="${transaction.tipo === 'Receita' ? 'positive' : 'negative'}">R$ ${formatCurrency(transaction.valor)}</span></td>
+                    <td>${transaction.formaPagamento}${transaction.cartao ? ` - ${transaction.cartao}` : ''}</td>
+                    <td>${formatDate(transaction.dataPrevista)}</td>
+                    <td>${transaction.dataRealizada ? formatDate(transaction.dataRealizada) : '-'}</td>
+                    <td><span class="status-badge ${statusClass}">${transaction.status}</span></td>
+                    <td>
+                        <button class="btn btn-warning btn-sm" onclick="editTransaction('${transaction.id}')">
+                            <i class="fas fa-edit"></i>
+                        </button>
+                        <button class="btn btn-success btn-sm" onclick="duplicateTransaction('${transaction.id}')">
+                            <i class="fas fa-copy"></i>
+                        </button>
+                        <button class="btn btn-danger btn-sm" onclick="deleteTransaction('${transaction.id}')">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </td>
+                `;
+                tbody.appendChild(row);
+            });
+        }
+
+        function editTransaction(transactionId) {
+            const transaction = transactions.find(t => t.id === transactionId);
+            if (!transaction) return;
+
+            document.getElementById('transactionModalTitle').textContent = 'Editar Transação';
+            document.getElementById('transactionTipo').value = transaction.tipo;
+            document.getElementById('transactionDescricao').value = transaction.descricao;
+            document.getElementById('transactionCategoria').value = transaction.categoria;
+            document.getElementById('transactionValor').value = transaction.valor;
+            document.getElementById('transactionFormaPagamento').value = transaction.formaPagamento;
+            document.getElementById('transactionCartao').value = transaction.cartao || '';
+            document.getElementById('transactionDataPrevista').value = transaction.dataPrevista;
+            document.getElementById('transactionDataRealizada').value = transaction.dataRealizada || '';
+
+            // Mostrar campo cartão se necessário
+            toggleCartao();
+
+            // Adicionar atributo para identificar edição
+            document.getElementById('transactionForm').dataset.editId = transactionId;
+            
+            openModal('transactionModal');
+        }
+
+        function duplicateTransaction(transactionId) {
+            const transaction = transactions.find(t => t.id === transactionId);
+            if (!transaction) return;
+
+            const newTransaction = {
+                ...transaction,
+                id: Date.now().toString(),
+                descricao: transaction.descricao + ' (Cópia)',
+                dataRealizada: '',
+                status: 'Pendente'
+            };
+
+            transactions.push(newTransaction);
+            saveData();
+            updateTransactionsTable();
+            updateDashboard();
+        }
+
+        function deleteTransaction(transactionId) {
+            if (confirm('Tem certeza que deseja excluir esta transação?')) {
+                transactions = transactions.filter(t => t.id !== transactionId);
+                saveData();
+                updateTransactionsTable();
+                updateDashboard();
+            }
+        }
+
+        function addNewCategory() {
+            const categoria = prompt('Digite o nome da nova categoria:');
+            if (categoria && !categories.includes(categoria)) {
+                categories.push(categoria);
+                localStorage.setItem('categories', JSON.stringify(categories));
+                loadCategories();
+            }
+        }
+
+        function addNewFormaPagamento() {
+            const forma = prompt('Digite a nova forma de pagamento:');
+            if (forma && !formasPagamento.includes(forma)) {
+                formasPagamento.push(forma);
+                localStorage.setItem('formasPagamento', JSON.stringify(formasPagamento));
+                loadFormasPagamento();
+            }
+        }
+
+        function toggleCartao() {
+            const formaPagamento = document.getElementById('transactionFormaPagamento').value;
+            const cartaoGroup = document.getElementById('cartaoGroup');
+            
+            if (formaPagamento === 'Crédito') {
+                cartaoGroup.style.display = 'block';
+                updateCartaoOptions();
+            } else {
+                cartaoGroup.style.display = 'none';
+            }
+        }
+
+        function updateCartaoOptions() {
+            if (!currentProfile) return;
+            
+            const select = document.getElementById('transactionCartao');
+            const cards = JSON.parse(localStorage.getItem(`cards_${currentProfile}`) || '[]');
+            
+            select.innerHTML = '<option value="">Selecione o cartão...</option>';
+            cards.forEach(card => {
+                const option = document.createElement('option');
+                option.value = card.nome;
+                option.textContent = `${card.nome} - ${card.bandeira}`;
+                select.appendChild(option);
+            });
+        }
+
+        function updateStatus() {
+            const dataRealizada = document.getElementById('transactionDataRealizada').value;
+            // Status será atualizado automaticamente no submit do form
+        }
+
+        // Dashboard
+        function updateDashboard() {
+            if (!currentProfile) {
+                // Zerar todos os valores
+                document.getElementById('entradasPrevistas').textContent = 'R$ 0,00';
+                document.getElementById('entradasEfetivadas').textContent = 'R$ 0,00';
+                document.getElementById('saidasPrevistas').textContent = 'R$ 0,00';
+                document.getElementById('saidasEfetivadas').textContent = 'R$ 0,00';
+                document.getElementById('saldoProjetado').textContent = 'R$ 0,00';
+                document.getElementById('saldoAtual').textContent = 'R$ 0,00';
+                document.getElementById('vencimentos7dias').textContent = '0';
+                return;
+            }
+
+            const today = new Date();
+            const currentMonth = today.getMonth();
+            const currentYear = today.getFullYear();
+
+            // Calcular métricas
+            const entradasPrevistas = transactions
+                .filter(t => t.tipo === 'Receita' && new Date(t.dataPrevista).getMonth() === currentMonth && new Date(t.dataPrevista).getFullYear() === currentYear)
+                .reduce((sum, t) => sum + parseFloat(t.valor), 0);
+
+            const entradasEfetivadas = transactions
+                .filter(t => t.tipo === 'Receita' && t.status === 'Conciliada' && new Date(t.dataPrevista).getMonth() === currentMonth && new Date(t.dataPrevista).getFullYear() === currentYear)
+                .reduce((sum, t) => sum + parseFloat(t.valor), 0);
+
+            const saidasPrevistas = transactions
+                .filter(t => t.tipo === 'Despesa' && new Date(t.dataPrevista).getMonth() === currentMonth && new Date(t.dataPrevista).getFullYear() === currentYear)
+                .reduce((sum, t) => sum + parseFloat(t.valor), 0);
+
+            const saidasEfetivadas = transactions
+                .filter(t => t.tipo === 'Despesa' && t.status === 'Conciliada' && new Date(t.dataPrevista).getMonth() === currentMonth && new Date(t.dataPrevista).getFullYear() === currentYear)
+                .reduce((sum, t) => sum + parseFloat(t.valor), 0);
+
+            const saldoProjetado = entradasPrevistas - saidasPrevistas;
+            const saldoAtual = entradasEfetivadas - saidasEfetivadas;
+
+            // Vencimentos próximos (7 dias)
+            const nextWeek = new Date(today.getTime() + (7 * 24 * 60 * 60 * 1000));
+            const vencimentos7dias = transactions
+                .filter(t => t.status === 'Pendente' && new Date(t.dataPrevista) <= nextWeek && new Date(t.dataPrevista) >= today)
+                .length;
+
+            // Atualizar elementos
+            document.getElementById('entradasPrevistas').textContent = `R$ ${formatCurrency(entradasPrevistas)}`;
+            document.getElementById('entradasEfetivadas').textContent = `R$ ${formatCurrency(entradasEfetivadas)}`;
+            document.getElementById('saidasPrevistas').textContent = `R$ ${formatCurrency(saidasPrevistas)}`;
+            document.getElementById('saidasEfetivadas').textContent = `R$ ${formatCurrency(saidasEfetivadas)}`;
+            
+            // Definir cores para saldos
+            const saldoProjetadoEl = document.getElementById('saldoProjetado');
+            const saldoAtualEl = document.getElementById('saldoAtual');
+            
+            saldoProjetadoEl.textContent = `R$ ${formatCurrency(Math.abs(saldoProjetado))}`;
+            saldoProjetadoEl.className = `dashboard-value ${saldoProjetado >= 0 ? 'positive' : 'negative'}`;
+            
+            saldoAtualEl.textContent = `R$ ${formatCurrency(Math.abs(saldoAtual))}`;
+            saldoAtualEl.className = `dashboard-value ${saldoAtual >= 0 ? 'positive' : 'negative'}`;
+            
+            document.getElementById('vencimentos7dias').textContent = vencimentos7dias;
+
+            updateDashboardChart();
+            updateCategoryChart();
+        }
+
+        function updateDashboardChart() {
+            const canvas = document.getElementById('dashboardChart');
+            const ctx = canvas.getContext('2d');
+
+            if (dashboardChart) {
+                dashboardChart.destroy();
+            }
+
+            if (!currentProfile) return;
+
+            const filter = document.getElementById('dashboardFilter').value;
+            let filteredTransactions = transactions;
+
+            if (filter === 'realizadas') {
+                filteredTransactions = transactions.filter(t => t.status === 'Conciliada');
+            } else if (filter === 'previstas') {
+                filteredTransactions = transactions.filter(t => t.status === 'Pendente');
+            }
+
+            // Agrupar por mês
+            const monthlyData = {};
+            filteredTransactions.forEach(t => {
+                const date = new Date(t.dataPrevista);
+                const monthKey = `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}`;
+                
+                if (!monthlyData[monthKey]) {
+                    monthlyData[monthKey] = { receitas: 0, despesas: 0 };
+                }
+                
+                if (t.tipo === 'Receita') {
+                    monthlyData[monthKey].receitas += parseFloat(t.valor);
+                } else {
+                    monthlyData[monthKey].despesas += parseFloat(t.valor);
+                }
+            });
+
+            const sortedMonths = Object.keys(monthlyData).sort();
+            const labels = sortedMonths.map(month => {
+                const [year, monthNum] = month.split('-');
+                const date = new Date(year, monthNum - 1);
+                return date.toLocaleDateString('pt-BR', { month: 'short', year: 'numeric' });
+            });
+
+            const receitas = sortedMonths.map(month => monthlyData[month].receitas);
+            const despesas = sortedMonths.map(month => monthlyData[month].despesas);
+
+            dashboardChart = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: labels,
+                    datasets: [{
+                        label: 'Receitas',
+                        data: receitas,
+                        backgroundColor: 'rgba(76, 175, 80, 0.8)',
+                        borderColor: 'rgba(76, 175, 80, 1)',
+                        borderWidth: 1
+                    }, {
+                        label: 'Despesas',
+                        data: despesas,
+                        backgroundColor: 'rgba(244, 67, 54, 0.8)',
+                        borderColor: 'rgba(244, 67, 54, 1)',
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            ticks: {
+                                callback: function(value) {
+                                    return 'R$ ' + formatCurrency(value);
+                                }
+                            }
+                        }
+                    },
+                    plugins: {
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    return context.dataset.label + ': R$ ' + formatCurrency(context.raw);
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+        function updateCategoryChart() {
+            const canvas = document.getElementById('categoryChart');
+            const ctx = canvas.getContext('2d');
+
+            if (categoryChart) {
+                categoryChart.destroy();
+            }
+
+            if (!currentProfile) return;
+
+            // Agrupar despesas por categoria
+            const categoryData = {};
+            transactions
+                .filter(t => t.tipo === 'Despesa')
+                .forEach(t => {
+                    categoryData[t.categoria] = (categoryData[t.categoria] || 0) + parseFloat(t.valor);
+                });
+
+            const labels = Object.keys(categoryData);
+            const data = Object.values(categoryData);
+            const colors = [
+                '#FF6384', '#36A2EB', '#FFCE56', '#4BC0C0', '#9966FF',
+                '#FF9F40', '#FF6384', '#C9CBCF', '#4BC0C0', '#FF6384'
+            ];
+
+            categoryChart = new Chart(ctx, {
+                type: 'doughnut',
+                data: {
+                    labels: labels,
+                    datasets: [{
+                        data: data,
+                        backgroundColor: colors.slice(0, labels.length),
+                        borderWidth: 2,
+                        borderColor: '#fff'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'bottom'
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    const label = context.label || '';
+                                    const value = 'R$ ' + formatCurrency(context.raw);
+                                    const total = context.dataset.data.reduce((a, b) => a + b, 0);
+                                    const percentage = ((context.raw / total) * 100).toFixed(1);
+                                    return `${label}: ${value} (${percentage}%)`;
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+        // Orçamento
+        function updateBudget() {
+            const container = document.getElementById('budgetItems');
+            
+            if (!currentProfile) {
+                container.innerHTML = '<p>Selecione um perfil para visualizar o orçamento</p>';
+                return;
+            }
+
+            const budgets = JSON.parse(localStorage.getItem(`budget_${currentProfile}`) || '[]');
+            
+            if (budgets.length === 0) {
+                container.innerHTML = '<p>Nenhum orçamento definido. Clique em "Definir Orçamento" para começar.</p>';
+                return;
+            }
+
+            container.innerHTML = '';
+
+            // Calcular gastos atuais por categoria
+            const today = new Date();
+            const currentMonth = today.getMonth();
+            const currentYear = today.getFullYear();
+
+            budgets.forEach(budget => {
+                const gastoAtual = transactions
+                    .filter(t => t.tipo === 'Despesa' && t.categoria === budget.categoria 
+                        && new Date(t.dataPrevista).getMonth() === currentMonth 
+                        && new Date(t.dataPrevista).getFullYear() === currentYear)
+                    .reduce((sum, t) => sum + parseFloat(t.valor), 0);
+
+                const percentual = (gastoAtual / budget.limite) * 100;
+                let barClass = 'safe';
+                if (percentual > 80) barClass = 'warning';
+                if (percentual > 100) barClass = 'danger';
+
+                const budgetItem = document.createElement('div');
+                budgetItem.className = 'budget-item';
+                budgetItem.innerHTML = `
+                    <div class="budget-info" style="flex: 1;">
+                        <h4>${budget.categoria}</h4>
+                        <div class="budget-progress">
+                            <div class="budget-bar ${barClass}" style="width: ${Math.min(percentual, 100)}%"></div>
+                        </div>
+                        <small>R$ ${formatCurrency(gastoAtual)} / R$ ${formatCurrency(budget.limite)} (${percentual.toFixed(1)}%)</small>
+                    </div>
+                    <button class="btn btn-danger btn-sm" onclick="deleteBudget('${budget.categoria}')">
+                        <i class="fas fa-trash"></i>
+                    </button>
+                `;
+                container.appendChild(budgetItem);
+            });
+        }
+
+        function deleteBudget(categoria) {
+            if (confirm(`Tem certeza que deseja remover o orçamento de ${categoria}?`)) {
+                let budgets = JSON.parse(localStorage.getItem(`budget_${currentProfile}`) || '[]');
+                budgets = budgets.filter(b => b.categoria !== categoria);
+                localStorage.setItem(`budget_${currentProfile}`, JSON.stringify(budgets));
+                updateBudget();
+            }
+        }
+
+        // Relatórios
+        function updateReports() {
+            if (!currentProfile) return;
+
+            const period = document.getElementById('reportPeriod').value;
+            let monthsBack = 1;
+            if (period === '3meses') monthsBack = 3;
+            if (period === '6meses') monthsBack = 6;
+
+            const today = new Date();
+            const startDate = new Date(today.getFullYear(), today.getMonth() - monthsBack + 1, 1);
+
+            const filteredTransactions = transactions.filter(t => {
+                const transDate = new Date(t.dataPrevista);
+                return transDate >= startDate;
+            });
+
+            // Totais
+            const totalRealizado = filteredTransactions
+                .filter(t => t.status === 'Conciliada')
+                .reduce((sum, t) => {
+                    return t.tipo === 'Receita' ? sum + parseFloat(t.valor) : sum - parseFloat(t.valor);
+                }, 0);
+
+            const totalPrevisto = filteredTransactions
+                .reduce((sum, t) => {
+                    return t.tipo === 'Receita' ? sum + parseFloat(t.valor) : sum - parseFloat(t.valor);
+                }, 0);
+
+            const diferenca = totalRealizado - totalPrevisto;
+            const percentual = totalPrevisto !== 0 ? (totalRealizado / totalPrevisto * 100) : 0;
+
+            document.getElementById('totalRealizado').textContent = `R$ ${formatCurrency(Math.abs(totalRealizado))}`;
+            document.getElementById('totalRealizado').className = `value ${totalRealizado >= 0 ? 'positive' : 'negative'}`;
+            
+            document.getElementById('totalPrevisto').textContent = `R$ ${formatCurrency(Math.abs(totalPrevisto))}`;
+            document.getElementById('totalPrevisto').className = `value ${totalPrevisto >= 0 ? 'positive' : 'negative'}`;
+            
+            document.getElementById('diferencaTotal').textContent = `R$ ${formatCurrency(Math.abs(diferenca))}`;
+            document.getElementById('diferencaTotal').className = `value ${diferenca >= 0 ? 'positive' : 'negative'}`;
+            
+            document.getElementById('percentualRealizado').textContent = `${percentual.toFixed(1)}%`;
+
+            // Top 5 Categorias
+            updateTopCategorias(filteredTransactions);
+
+            // Comparativo mensal
+            updateComparativoMensal();
+
+            // Maiores gastos
+            updateMaioresGastos(filteredTransactions);
+        }
+
+        function updateTopCategorias(filteredTransactions) {
+            const categoryTotals = {};
+            
+            filteredTransactions
+                .filter(t => t.tipo === 'Despesa')
+                .forEach(t => {
+                    categoryTotals[t.categoria] = (categoryTotals[t.categoria] || 0) + parseFloat(t.valor);
+                });
+
+            const sortedCategories = Object.entries(categoryTotals)
+                .sort(([,a], [,b]) => b - a)
+                .slice(0, 5);
+
+            const container = document.getElementById('topCategorias');
+            container.innerHTML = '';
+
+            if (sortedCategories.length === 0) {
+                container.innerHTML = '<p>Nenhum gasto encontrado no período.</p>';
+                return;
+            }
+
+            const total = Object.values(categoryTotals).reduce((a, b) => a + b, 0);
+
+            sortedCategories.forEach(([categoria, valor], index) => {
+                const percentual = (valor / total * 100);
+                const item = document.createElement('div');
+                item.style.cssText = 'display: flex; justify-content: space-between; align-items: center; padding: 10px; background: white; margin: 5px 0; border-radius: 5px; box-shadow: 0 2px 4px rgba(0,0,0,0.1);';
+                item.innerHTML = `
+                    <div>
+                        <strong>${index + 1}. ${categoria}</strong>
+                        <div style="font-size: 12px; color: #666;">${percentual.toFixed(1)}% do total</div>
+                    </div>
+                    <div style="text-align: right;">
+                        <div style="font-size: 16px; font-weight: bold; color: #f44336;">R$ ${formatCurrency(valor)}</div>
+                    </div>
+                `;
+                container.appendChild(item);
+            });
+        }
+
+        function updateComparativoMensal() {
+            const today = new Date();
+            const thisMonth = today.getMonth();
+            const thisYear = today.getFullYear();
+            const lastMonth = thisMonth === 0 ? 11 : thisMonth - 1;
+            const lastYear = thisMonth === 0 ? thisYear - 1 : thisYear;
+
+            // Este mês
+            const receitasEsteMes = transactions
+                .filter(t => t.tipo === 'Receita' && new Date(t.dataPrevista).getMonth() === thisMonth && new Date(t.dataPrevista).getFullYear() === thisYear)
+                .reduce((sum, t) => sum + parseFloat(t.valor), 0);
+
+            const despesasEsteMes = transactions
+                .filter(t => t.tipo === 'Despesa' && new Date(t.dataPrevista).getMonth() === thisMonth && new Date(t.dataPrevista).getFullYear() === thisYear)
+                .reduce((sum, t) => sum + parseFloat(t.valor), 0);
+
+            // Mês passado
+            const receitasMesPassado = transactions
+                .filter(t => t.tipo === 'Receita' && new Date(t.dataPrevista).getMonth() === lastMonth && new Date(t.dataPrevista).getFullYear() === lastYear)
+                .reduce((sum, t) => sum + parseFloat(t.valor), 0);
+
+            const despesasMesPassado = transactions
+                .filter(t => t.tipo === 'Despesa' && new Date(t.dataPrevista).getMonth() === lastMonth && new Date(t.dataPrevista).getFullYear() === lastYear)
+                .reduce((sum, t) => sum + parseFloat(t.valor), 0);
+
+            document.getElementById('receitasEsteMes').textContent = `R$ ${formatCurrency(receitasEsteMes)}`;
+            document.getElementById('receitasMesPassado').textContent = `R$ ${formatCurrency(receitasMesPassado)}`;
+            document.getElementById('despesasEsteMes').textContent = `R$ ${formatCurrency(despesasEsteMes)}`;
+            document.getElementById('despesasMesPassado').textContent = `R$ ${formatCurrency(despesasMesPassado)}`;
+        }
+
+        function updateMaioresGastos(filteredTransactions) {
+            const maioresGastos = filteredTransactions
+                .filter(t => t.tipo === 'Despesa')
+                .sort((a, b) => parseFloat(b.valor) - parseFloat(a.valor))
+                .slice(0, 5);
+
+            const container = document.getElementById('maioresGastos');
+            container.innerHTML = '';
+
+            if (maioresGastos.length === 0) {
+                container.innerHTML = '<p>Nenhum gasto encontrado no período.</p>';
+                return;
+            }
+
+            maioresGastos.forEach((transacao, index) => {
+                const item = document.createElement('div');
+                item.style.cssText = 'display: flex; justify-content: space-between; align-items: center; padding: 10px; background: white; margin: 5px 0; border-radius: 5px; box-shadow: 0 2px 4px rgba(0,0,0,0.1);';
+                item.innerHTML = `
+                    <div>
+                        <strong>${index + 1}. ${transacao.descricao}</strong>
+                        <div style="font-size: 12px; color: #666;">${transacao.categoria} • ${formatDate(transacao.dataPrevista)}</div>
+                    </div>
+                    <div style="text-align: right;">
+                        <div style="font-size: 16px; font-weight: bold; color: #f44336;">R$ ${formatCurrency(transacao.valor)}</div>
+                    </div>
+                `;
+                container.appendChild(item);
+            });
+        }
+
+        // Análises
+        function updateAnalyses() {
+            if (!currentProfile) return;
+
+            // Tendência de gastos
+            updateTendenciaGastos();
+            updatePadroesGastos();
+            updateProjecaoMensal();
+            updateSaudeFinanceira();
+            updateEvolutionChart();
+        }
+
+        function updateTendenciaGastos() {
+            const today = new Date();
+            const last3Months = [];
+            
+            for (let i = 2; i >= 0; i--) {
+                const date = new Date(today.getFullYear(), today.getMonth() - i, 1);
+                last3Months.push({
+                    year: date.getFullYear(),
+                    month: date.getMonth()
+                });
+            }
+
+            const monthlyTotals = last3Months.map(({ year, month }) => {
+                return transactions
+                    .filter(t => t.tipo === 'Despesa' && new Date(t.dataPrevista).getMonth() === month && new Date(t.dataPrevista).getFullYear() === year)
+                    .reduce((sum, t) => sum + parseFloat(t.valor), 0);
+            });
+
+            let tendencia = 'estável';
+            if (monthlyTotals[2] > monthlyTotals[1] && monthlyTotals[1] > monthlyTotals[0]) {
+                tendencia = 'crescente';
+            } else if (monthlyTotals[2] < monthlyTotals[1] && monthlyTotals[1] < monthlyTotals[0]) {
+                tendencia = 'decrescente';
+            }
+
+            const percentualVariacao = monthlyTotals[1] !== 0 ? 
+                ((monthlyTotals[2] - monthlyTotals[1]) / monthlyTotals[1] * 100) : 0;
+
+            document.getElementById('tendenciaGastos').textContent = 
+                `Sua tendência de gastos está ${tendencia}. ${percentualVariacao >= 0 ? 'Aumento' : 'Redução'} de ${Math.abs(percentualVariacao).toFixed(1)}% em relação ao mês anterior.`;
+        }
+
+        function updatePadroesGastos() {
+            const categoryTotals = {};
+            const totalGastos = transactions
+                .filter(t => t.tipo === 'Despesa')
+                .reduce((sum, t) => {
+                    categoryTotals[t.categoria] = (categoryTotals[t.categoria] || 0) + parseFloat(t.valor);
+                    return sum + parseFloat(t.valor);
+                }, 0);
+
+            if (totalGastos === 0) {
+                document.getElementById('padroesGastos').textContent = 'Nenhum padrão identificado ainda. Adicione algumas transações para análise.';
+                return;
+            }
+
+            const maiorCategoria = Object.entries(categoryTotals)
+                .sort(([,a], [,b]) => b - a)[0];
+
+            const percentual = (maiorCategoria[1] / totalGastos * 100).toFixed(1);
+
+            document.getElementById('padroesGastos').textContent = 
+                `Seus maiores gastos são em ${maiorCategoria[0]} (${percentual}% do total). Considere revisar esta categoria para identificar oportunidades de economia.`;
+        }
+
+        function updateProjecaoMensal() {
+            const today = new Date();
+            const dayOfMonth = today.getDate();
+            const daysInMonth = new Date(today.getFullYear(), today.getMonth() + 1, 0).getDate();
+
+            const gastosAteMomento = transactions
+                .filter(t => t.tipo === 'Despesa' && new Date(t.dataPrevista).getMonth() === today.getMonth() && new Date(t.dataPrevista).getFullYear() === today.getFullYear() && new Date(t.dataPrevista).getDate() <= dayOfMonth)
+                .reduce((sum, t) => sum + parseFloat(t.valor), 0);
+
+            const projecao = (gastosAteMomento / dayOfMonth) * daysInMonth;
+
+            document.getElementById('projecaoMensal').textContent = 
+                `No ritmo atual, você gastará aproximadamente R$ ${formatCurrency(projecao)} este mês. Gastos até agora: R$ ${formatCurrency(gastosAteMomento)}.`;
+        }
+
+        function updateSaudeFinanceira() {
+            const profile = profiles.find(p => p.id === currentProfile);
+            if (!profile || !profile.renda) {
+                document.getElementById('saudeFinanceira').textContent = 'Configure sua renda no perfil para receber análise de saúde financeira.';
+                return;
+            }
+
+            const today = new Date();
+            const receitasMes = transactions
+                .filter(t => t.tipo === 'Receita' && new Date(t.dataPrevista).getMonth() === today.getMonth() && new Date(t.dataPrevista).getFullYear() === today.getFullYear())
+                .reduce((sum, t) => sum + parseFloat(t.valor), 0);
+
+            const despesasMes = transactions
+                .filter(t => t.tipo === 'Despesa' && new Date(t.dataPrevista).getMonth() === today.getMonth() && new Date(t.dataPrevista).getFullYear() === today.getFullYear())
+                .reduce((sum, t) => sum + parseFloat(t.valor), 0);
+
+            const saldo = receitasMes - despesasMes;
+            const percentualGasto = (despesasMes / receitasMes * 100);
+
+            let status = '';
+            if (percentualGasto <= 70) status = 'excelente';
+            else if (percentualGasto <= 85) status = 'boa';
+            else if (percentualGasto <= 100) status = 'atenção';
+            else status = 'crítica';
+
+            document.getElementById('saudeFinanceira').textContent = 
+                `Sua saúde financeira está ${status}. Você está gastando ${percentualGasto.toFixed(1)}% da sua renda mensal. Saldo atual: R$ ${formatCurrency(Math.abs(saldo))} ${saldo >= 0 ? 'positivo' : 'negativo'}.`;
+        }
+
+        function updateEvolutionChart() {
+            const canvas = document.getElementById('evolutionChart');
+            const ctx = canvas.getContext('2d');
+
+            if (evolutionChart) {
+                evolutionChart.destroy();
+            }
+
+            if (!currentProfile) return;
+
+            // Últimos 6 meses
+            const monthlyData = {};
+            const today = new Date();
+            
+            for (let i = 5; i >= 0; i--) {
+                const date = new Date(today.getFullYear(), today.getMonth() - i, 1);
+                const monthKey = `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}`;
+                monthlyData[monthKey] = { receitas: 0, despesas: 0, saldo: 0 };
+            }
+
+            transactions.forEach(t => {
+                const date = new Date(t.dataPrevista);
+                const monthKey = `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}`;
+                
+                if (monthlyData[monthKey]) {
+                    if (t.tipo === 'Receita') {
+                        monthlyData[monthKey].receitas += parseFloat(t.valor);
+                    } else {
+                        monthlyData[monthKey].despesas += parseFloat(t.valor);
+                    }
+                }
+            });
+
+            // Calcular saldos
+            Object.keys(monthlyData).forEach(month => {
+                monthlyData[month].saldo = monthlyData[month].receitas - monthlyData[month].despesas;
+            });
+
+            const sortedMonths = Object.keys(monthlyData).sort();
+            const labels = sortedMonths.map(month => {
+                const [year, monthNum] = month.split('-');
+                const date = new Date(year, monthNum - 1);
+                return date.toLocaleDateString('pt-BR', { month: 'short', year: 'numeric' });
+            });
+
+            const saldos = sortedMonths.map(month => monthlyData[month].saldo);
+
+            evolutionChart = new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: labels,
+                    datasets: [{
+                        label: 'Saldo Mensal',
+                        data: saldos,
+                        borderColor: 'rgba(102, 126, 234, 1)',
+                        backgroundColor: 'rgba(102, 126, 234, 0.1)',
+                        borderWidth: 2,
+                        fill: true,
+                        tension: 0.4
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            ticks: {
+                                callback: function(value) {
+                                    return 'R$ ' + formatCurrency(value);
+                                }
+                            }
+                        }
+                    },
+                    plugins: {
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    return 'Saldo: R$ ' + formatCurrency(context.raw);
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+        // Insights
+        function updateInsights() {
+            if (!currentProfile) return;
+
+            updateAlertasUrgentes();
+            updateReservaEmergencia();
+            updateSugestoesEconomia();
+        }
+
+        function updateAlertasUrgentes() {
+            const container = document.getElementById('alertasUrgentes');
+            container.innerHTML = '';
+
+            // Cartões vencendo
+            const cartoesVencendo = checkCartoesVencendo();
+            if (cartoesVencendo.length > 0) {
+                cartoesVencendo.forEach(alerta => {
+                    const alertCard = createInsightCard('urgent', 'Cartão Vencendo', alerta.message, alerta.action);
+                    container.appendChild(alertCard);
+                });
+            }
+
+            // Transações vencidas
+            const transacoesVencidas = checkTransacoesVencidas();
+            if (transacoesVencidas > 0) {
+                const alertCard = createInsightCard('urgent', 'Transações Vencidas', 
+                    `Você possui ${transacoesVencidas} transação(ões) vencida(s) não conciliada(s).`, 
+                    'Ver Transações Pendentes');
+                alertCard.querySelector('.insight-action').onclick = () => filterPendingTransactions();
+                container.appendChild(alertCard);
+            }
+
+            // Orçamento ultrapassado
+            const orcamentosUltrapassados = checkOrcamentosUltrapassados();
+            if (orcamentosUltrapassados.length > 0) {
+                orcamentosUltrapassados.forEach(orcamento => {
+                    const alertCard = createInsightCard('urgent', 'Orçamento Ultrapassado', 
+                        `Você ultrapassou o orçamento de ${orcamento.categoria} em ${orcamento.percentual}%.`, 
+                        'Ver Orçamento');
+                    alertCard.querySelector('.insight-action').onclick = () => showSection('orcamento');
+                    container.appendChild(alertCard);
+                });
+            }
+
+            if (container.children.length === 0) {
+                container.innerHTML = '<div class="insight-card success"><div class="insight-title">Tudo em dia!</div><div class="insight-description">Não há alertas urgentes no momento.</div></div>';
+            }
+        }
+
+        function checkCartoesVencendo() {
+            if (!currentProfile) return [];
+            
+            const cards = JSON.parse(localStorage.getItem(`cards_${currentProfile}`) || '[]');
+            const today = new Date();
+            const alertas = [];
+
+            cards.forEach(card => {
+                const vencimento = parseInt(card.vencimento);
+                const proximoVencimento = new Date(today.getFullYear(), today.getMonth(), vencimento);
+                
+                if (proximoVencimento < today) {
+                    proximoVencimento.setMonth(proximoVencimento.getMonth() + 1);
+                }
+
+                const diasAteVencimento = Math.ceil((proximoVencimento - today) / (1000 * 60 * 60 * 24));
+
+                if (diasAteVencimento <= 3) {
+                    alertas.push({
+                        message: `Cartão ${card.nome} vence em ${diasAteVencimento} dia(s)`,
+                        action: 'Ver Cartões'
+                    });
+                }
+            });
+
+            return alertas;
+        }
+
+        function checkTransacoesVencidas() {
+            const today = new Date();
+            return transactions.filter(t => {
+                const dataPrevista = new Date(t.dataPrevista);
+                return t.status === 'Pendente' && dataPrevista < today;
+            }).length;
+        }
+
+        function checkOrcamentosUltrapassados() {
+            if (!currentProfile) return [];
+            
+            const budgets = JSON.parse(localStorage.getItem(`budget_${currentProfile}`) || '[]');
+            const today = new Date();
+            const ultrapassados = [];
+
+            budgets.forEach(budget => {
+                const gastoAtual = transactions
+                    .filter(t => t.tipo === 'Despesa' && t.categoria === budget.categoria 
+                        && new Date(t.dataPrevista).getMonth() === today.getMonth() 
+                        && new Date(t.dataPrevista).getFullYear() === today.getFullYear())
+                    .reduce((sum, t) => sum + parseFloat(t.valor), 0);
+
+                const percentual = (gastoAtual / budget.limite) * 100;
+                
+                if (percentual > 100) {
+                    ultrapassados.push({
+                        categoria: budget.categoria,
+                        percentual: (percentual - 100).toFixed(1)
+                    });
+                }
+            });
+
+            return ultrapassados;
+        }
+
+        function createInsightCard(type, title, description, actionText) {
+            const card = document.createElement('div');
+            card.className = `insight-card ${type}`;
+            card.innerHTML = `
+                <div class="insight-title">${title}</div>
+                <div class="insight-description">${description}</div>
+                ${actionText ? `<button class="insight-action">${actionText}</button>` : ''}
+            `;
+            return card;
+        }
+
+        function filterPendingTransactions() {
+            showSection('transacoes');
+            document.getElementById('filterStatus').value = 'Pendente';
+            filterTransactions();
+        }
+
+        function updateReservaEmergencia() {
+            const profile = profiles.find(p => p.id === currentProfile);
+            if (!profile || !profile.renda) return;
+
+            const today = new Date();
+            const despesasMensais = transactions
+                .filter(t => t.tipo === 'Despesa' && new Date(t.dataPrevista).getMonth() === today.getMonth() && new Date(t.dataPrevista).getFullYear() === today.getFullYear())
+                .reduce((sum, t) => sum + parseFloat(t.valor), 0);
+
+            const reservaMinima = despesasMensais * 3;
+            const reservaIdeal = despesasMensais * 6;
+
+            document.getElementById('reservaEmergencia').textContent = 
+                `Baseado nos seus gastos mensais de R$ ${formatCurrency(despesasMensais)}, sua reserva de emergência deve ser entre R$ ${formatCurrency(reservaMinima)} e R$ ${formatCurrency(reservaIdeal)}.`;
+        }
+
+        function updateSugestoesEconomia() {
+            if (!currentProfile) return;
+
+            const categoryTotals = {};
+            transactions
+                .filter(t => t.tipo === 'Despesa')
+                .forEach(t => {
+                    categoryTotals[t.categoria] = (categoryTotals[t.categoria] || 0) + parseFloat(t.valor);
+                });
+
+            const sortedCategories = Object.entries(categoryTotals)
+                .sort(([,a], [,b]) => b - a);
+
+            if (sortedCategories.length === 0) return;
+
+            const maiorGasto = sortedCategories[0];
+            const economiaEstimada = maiorGasto[1] * 0.1; // 10% de economia
+
+            document.getElementById('sugestoesEconomia').textContent = 
+                `Você gasta mais em ${maiorGasto[0]} (R$ ${formatCurrency(maiorGasto[1])}). Reduzindo 10% desta categoria, você pode economizar R$ ${formatCurrency(economiaEstimada)} por mês.`;
+        }
+
+        function calcularReservaEmergencia() {
+            if (!currentProfile) {
+                alert('Selecione um perfil primeiro.');
+                return;
+            }
+
+            const profile = profiles.find(p => p.id === currentProfile);
+            if (!profile || !profile.renda) {
+                alert('Configure sua renda no perfil para calcular a reserva de emergência.');
+                return;
+            }
+
+            const today = new Date();
+            const despesas = transactions
+                .filter(t => t.tipo === 'Despesa' && new Date(t.dataPrevista).getMonth() === today.getMonth() && new Date(t.dataPrevista).getFullYear() === today.getFullYear())
+                .reduce((sum, t) => sum + parseFloat(t.valor), 0);
+
+            const reserva3meses = despesas * 3;
+            const reserva6meses = despesas * 6;
+
+            alert(`Sua reserva de emergência recomendada:\n\nMínima (3 meses): R$ ${formatCurrency(reserva3meses)}\nIdeal (6 meses): R$ ${formatCurrency(reserva6meses)}\n\nComece guardando R$ ${formatCurrency(reserva3meses / 12)} por mês para atingir a reserva mínima em 1 ano.`);
+        }
+
+        function planejarViagem() {
+            const valor = prompt('Qual o valor estimado da viagem? (R$)');
+            if (!valor || isNaN(valor)) return;
+
+            const prazo = prompt('Em quantos meses você quer viajar?');
+            if (!prazo || isNaN(prazo)) return;
+
+            const valorMensal = parseFloat(valor) / parseInt(prazo);
+            alert(`Para sua viagem de R$ ${formatCurrency(valor)}, você precisa economizar R$ ${formatCurrency(valorMensal)} por mês durante ${prazo} meses.`);
+        }
+
+        // Filtros e ordenação
+        function filterTransactions() {
+            // A atualização da tabela já aplica os filtros
+            updateTransactionsTable();
+        }
+
+        function clearFilters() {
+            document.getElementById('filterTipo').value = '';
+            document.getElementById('filterCategoria').value = '';
+            document.getElementById('filterFormaPagamento').value = '';
+            document.getElementById('filterStatus').value = '';
+            document.getElementById('filterDataInicio').value = '';
+            document.getElementById('filterDataFim').value = '';
+            updateTransactionsTable();
+        }
+
+        function sortTable(column) {
+            const direction = sortDirection[column] === 'asc' ? 'desc' : 'asc';
+            sortDirection[column] = direction;
+
+            transactions.sort((a, b) => {
+                let valueA = a[column];
+                let valueB = b[column];
+
+                // Tratamento especial para diferentes tipos de dados
+                if (column === 'valor') {
+                    valueA = parseFloat(valueA);
+                    valueB = parseFloat(valueB);
+                } else if (column === 'dataPrevista' || column === 'dataRealizada') {
+                    valueA = new Date(valueA);
+                    valueB = new Date(valueB);
+                } else {
+                    valueA = valueA ? valueA.toString().toLowerCase() : '';
+                    valueB = valueB ? valueB.toString().toLowerCase() : '';
+                }
+
+                if (direction === 'asc') {
+                    return valueA < valueB ? -1 : valueA > valueB ? 1 : 0;
+                } else {
+                    return valueA > valueB ? -1 : valueA < valueB ? 1 : 0;
+                }
+            });
+
+            updateTransactionsTable();
+        }
+
+        // Modais
+        function openModal(modalId) {
+            document.getElementById(modalId).style.display = 'block';
+            
+            // Limpar formulário se for novo
+            if (modalId === 'profileModal') {
+                const form = document.getElementById('profileForm');
+                if (!form.dataset.editId) {
+                    form.reset();
+                    document.getElementById('profileModalTitle').textContent = 'Novo Perfil';
+                }
+            } else if (modalId === 'transactionModal') {
+                const form = document.getElementById('transactionForm');
+                if (!form.dataset.editId) {
+                    form.reset();
+                    document.getElementById('transactionModalTitle').textContent = 'Nova Transação';
+                    document.getElementById('cartaoGroup').style.display = 'none';
+                    document.getElementById('parcelasGroup').style.display = 'none';
+                }
+            }
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).style.display = 'none';
+            
+            // Limpar atributos de edição
+            const forms = ['profileForm', 'transactionForm'];
+            forms.forEach(formId => {
+                const form = document.getElementById(formId);
+                if (form) {
+                    delete form.dataset.editId;
+                }
+            });
+        }
+
+        // Carregar lista de acessos enviados
+        function loadSentAccessList() {
+            const container = document.getElementById('sentAccessList');
+            const sentAccess = JSON.parse(localStorage.getItem('sent_client_access') || '[]');
+            
+            if (sentAccess.length === 0) {
+                container.innerHTML = '<p style="color: #666; font-style: italic;">Nenhum acesso enviado ainda. Use o botão "Enviar Acesso" nos perfis dos clientes.</p>';
+                return;
+            }
+            
+            container.innerHTML = '';
+            
+            sentAccess.reverse().forEach((access, index) => {
+                const accessItem = document.createElement('div');
+                accessItem.style.cssText = 'background: #f8f9fa; padding: 15px; margin: 10px 0; border-radius: 8px; border-left: 4px solid #007bff;';
+                
+                const sentDate = new Date(access.sentAt).toLocaleDateString('pt-BR', {
+                    day: '2-digit', month: '2-digit', year: 'numeric',
+                    hour: '2-digit', minute: '2-digit'
+                });
+                
+                accessItem.innerHTML = `
+                    <div style="display: flex; justify-content: between; align-items: center;">
+                        <div style="flex: 1;">
+                            <strong>${access.profileName}</strong><br>
+                            <small style="color: #666;">
+                                📧 ${access.email} • 📅 Enviado em ${sentDate}
+                            </small><br>
+                            <small style="color: #888;">Token: ${access.token.substr(0, 15)}...</small>
+                        </div>
+                        <div>
+                            <button class="btn btn-danger btn-sm" onclick="revokeClientAccess('${access.token}')" 
+                                    title="Revogar acesso deste cliente">
+                                <i class="fas fa-times"></i> Revogar
+                            </button>
+                        </div>
+                    </div>
+                `;
+                container.appendChild(accessItem);
+            });
+        }
+
+        // Revogar acesso específico do cliente
+        function revokeClientAccess(token) {
+            if (!confirm('Tem certeza que deseja revogar o acesso deste cliente?\n\nO link enviado por email não funcionará mais.')) {
+                return;
+            }
+            
+            // Remover dados de acesso
+            localStorage.removeItem(`client_access_${token}`);
+            
+            // Remover da lista de enviados
+            let sentAccess = JSON.parse(localStorage.getItem('sent_client_access') || '[]');
+            sentAccess = sentAccess.filter(access => access.token !== token);
+            localStorage.setItem('sent_client_access', JSON.stringify(sentAccess));
+            
+            // Recarregar lista
+            loadSentAccessList();
+            
+            alert('✅ Acesso revogado com sucesso!\n\nO cliente não conseguirá mais acessar através do link enviado.');
+        }
+
+        // Navegação
+        function showSection(sectionId) {
+            // Esconder todas as seções
+            const sections = document.querySelectorAll('.content-section');
+            sections.forEach(section => section.classList.remove('active'));
+
+            // Mostrar seção selecionada
+            document.getElementById(sectionId).classList.add('active');
+
+            // Atualizar menu
+            const menuItems = document.querySelectorAll('.menu-item');
+            menuItems.forEach(item => item.classList.remove('active'));
+            event.target.classList.add('active');
+
+            // Carregar dados específicos da seção
+            if (sectionId === 'dashboard') {
+                updateDashboard();
+            } else if (sectionId === 'transacoes') {
+                updateTransactionsTable();
+            } else if (sectionId === 'orcamento') {
+                updateBudget();
+            } else if (sectionId === 'relatorios') {
+                updateReports();
+            } else if (sectionId === 'analises') {
+                updateAnalyses();
+            } else if (sectionId === 'insights') {
+                updateInsights();
+            } else if (sectionId === 'compartilhamento') {
+                loadSentAccessList();
+            }
+        }
+
+        // Utilitários
+        function formatCurrency(value) {
+            return new Intl.NumberFormat('pt-BR', {
+                minimumFractionDigits: 2,
+                maximumFractionDigits: 2
+            }).format(value);
+        }
+
+        function formatDate(dateString) {
+            if (!dateString) return '';
+            return new Date(dateString).toLocaleDateString('pt-BR');
+        }
+
+        function generateId() {
+            return Date.now().toString() + Math.random().toString(36).substr(2, 9);
+        }
+
+        // Carregar dados nos selects
+        function loadCategories() {
+            const savedCategories = JSON.parse(localStorage.getItem('categories') || '[]');
+            if (savedCategories.length > 0) {
+                categories = savedCategories;
+            }
+
+            const selects = ['transactionCategoria', 'filterCategoria', 'budgetCategoria'];
+            selects.forEach(selectId => {
+                const select = document.getElementById(selectId);
+                if (!select) return;
+
+                const currentValue = select.value;
+                const isFilter = selectId.includes('filter');
+                
+                select.innerHTML = isFilter ? '<option value="">Todas</option>' : '<option value="">Selecione...</option>';
+                
+                categories.forEach(category => {
+                    const option = document.createElement('option');
+                    option.value = category;
+                    option.textContent = category;
+                    select.appendChild(option);
+                });
+
+                select.value = currentValue;
+            });
+        }
+
+        function loadFormasPagamento() {
+            const savedFormas = JSON.parse(localStorage.getItem('formasPagamento') || '[]');
+            if (savedFormas.length > 0) {
+                formasPagamento = savedFormas;
+            }
+
+            const selects = ['transactionFormaPagamento', 'filterFormaPagamento'];
+            selects.forEach(selectId => {
+                const select = document.getElementById(selectId);
+                if (!select) return;
+
+                const currentValue = select.value;
+                const isFilter = selectId.includes('filter');
+                
+                select.innerHTML = isFilter ? '<option value="">Todas</option>' : '<option value="">Selecione...</option>';
+                
+                formasPagamento.forEach(forma => {
+                    const option = document.createElement('option');
+                    option.value = forma;
+                    option.textContent = forma;
+                    select.appendChild(option);
+                });
+
+                select.value = currentValue;
+            });
+        }
+
+        // Event Listeners para formulários
+        document.getElementById('profileForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const formData = {
+                nome: document.getElementById('profileNome').value,
+                email: document.getElementById('profileEmail').value,
+                telefone: document.getElementById('profileTelefone').value,
+                cpf: document.getElementById('profileCPF').value,
+                nascimento: document.getElementById('profileNascimento').value,
+                endereco: document.getElementById('profileEndereco').value,
+                renda: parseFloat(document.getElementById('profileRenda').value) || 0,
+                objetivos: document.getElementById('profileObjetivos').value
+            };
+
+            const editId = this.dataset.editId;
+            
+            if (editId) {
+                // Editar perfil existente
+                const profileIndex = profiles.findIndex(p => p.id === editId);
+                if (profileIndex !== -1) {
+                    profiles[profileIndex] = { ...profiles[profileIndex], ...formData };
+                }
+            } else {
+                // Novo perfil
+                const newProfile = {
+                    id: generateId(),
+                    ...formData
+                };
+                profiles.push(newProfile);
+            }
+
+            saveData();
+            updateProfileSelector();
+            closeModal('profileModal');
+        });
+
+        document.getElementById('transactionForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            if (!currentProfile) {
+                alert('Selecione um perfil primeiro.');
+                return;
+            }
+
+            const formData = {
+                tipo: document.getElementById('transactionTipo').value,
+                descricao: document.getElementById('transactionDescricao').value,
+                categoria: document.getElementById('transactionCategoria').value,
+                valor: parseFloat(document.getElementById('transactionValor').value),
+                formaPagamento: document.getElementById('transactionFormaPagamento').value,
+                cartao: document.getElementById('transactionCartao').value || '',
+                dataPrevista: document.getElementById('transactionDataPrevista').value,
+                dataRealizada: document.getElementById('transactionDataRealizada').value,
+                status: document.getElementById('transactionDataRealizada').value ? 'Conciliada' : 'Pendente'
+            };
+
+            const editId = this.dataset.editId;
+            
+            if (editId) {
+                // Editar transação existente
+                const transactionIndex = transactions.findIndex(t => t.id === editId);
+                if (transactionIndex !== -1) {
+                    transactions[transactionIndex] = { ...transactions[transactionIndex], ...formData };
+                }
+            } else {
+                // Nova transação
+                const parcelas = document.getElementById('transactionParcelas').checked;
+                const numParcelas = parseInt(document.getElementById('transactionNumParcelas').value) || 1;
+
+                if (parcelas && numParcelas > 1) {
+                    // Criar transações parceladas
+                    const valorParcela = formData.valor / numParcelas;
+                    
+                    for (let i = 0; i < numParcelas; i++) {
+                        const dataParcela = new Date(formData.dataPrevista);
+                        dataParcela.setMonth(dataParcela.getMonth() + i);
+                        
+                        const newTransaction = {
+                            id: generateId(),
+                            ...formData,
+                            descricao: `${formData.descricao} (${i + 1}/${numParcelas})`,
+                            valor: valorParcela,
+                            dataPrevista: dataParcela.toISOString().split('T')[0],
+                            dataRealizada: i === 0 ? formData.dataRealizada : '', // Apenas primeira parcela com data realizada
+                            status: (i === 0 && formData.dataRealizada) ? 'Conciliada' : 'Pendente'
+                        };
+                        
+                        transactions.push(newTransaction);
+                    }
+                } else {
+                    // Transação única
+                    const newTransaction = {
+                        id: generateId(),
+                        ...formData
+                    };
+                    transactions.push(newTransaction);
+                }
+            }
+
+            saveData();
+            updateTransactionsTable();
+            updateDashboard();
+            closeModal('transactionModal');
+        });
+
+        document.getElementById('cardForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            if (!currentCardProfile) return;
+
+            const newCard = {
+                id: generateId(),
+                nome: document.getElementById('cardNome').value,
+                bandeira: document.getElementById('cardBandeira').value,
+                limite: parseFloat(document.getElementById('cardLimite').value) || 0,
+                vencimento: parseInt(document.getElementById('cardVencimento').value) || 1
+            };
+
+            const cards = JSON.parse(localStorage.getItem(`cards_${currentCardProfile}`) || '[]');
+            cards.push(newCard);
+            localStorage.setItem(`cards_${currentCardProfile}`, JSON.stringify(cards));
+
+            this.reset();
+            loadCardsList();
+            updateCartaoOptions();
+        });
+
+        document.getElementById('budgetForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            if (!currentProfile) {
+                alert('Selecione um perfil primeiro.');
+                return;
+            }
+
+            const newBudget = {
+                categoria: document.getElementById('budgetCategoria').value,
+                limite: parseFloat(document.getElementById('budgetLimite').value)
+            };
+
+            let budgets = JSON.parse(localStorage.getItem(`budget_${currentProfile}`) || '[]');
+            
+            // Verificar se já existe orçamento para esta categoria
+            const existingIndex = budgets.findIndex(b => b.categoria === newBudget.categoria);
+            if (existingIndex !== -1) {
+                budgets[existingIndex] = newBudget;
+            } else {
+                budgets.push(newBudget);
+            }
+
+            localStorage.setItem(`budget_${currentProfile}`, JSON.stringify(budgets));
+            
+            this.reset();
+            updateBudget();
+            closeModal('budgetModal');
+        });
+
+        // Controle de parcelas no formulário
+        document.getElementById('transactionParcelas').addEventListener('change', function() {
+            const parcelasGroup = document.getElementById('parcelasGroup');
+            parcelasGroup.style.display = this.checked ? 'block' : 'none';
+        });
+
+        // Compartilhamento
+        function generateShareLink() {
+            if (!currentProfile) {
+                alert('Selecione um perfil primeiro.');
+                return;
+            }
+
+            const shareId = generateId();
+            const shareData = {
+                profileId: currentProfile,
+                profileData: profiles.find(p => p.id === currentProfile),
+                transactions: transactions,
+                createdAt: new Date().toISOString(),
+                expiresAt: new Date(Date.now() + 24 * 60 * 60 * 1000).toISOString()
+            };
+            
+            // Codificar dados em Base64 para URL (com tratamento de caracteres especiais)
+            const jsonString = JSON.stringify(shareData);
+            const encodedData = btoa(unescape(encodeURIComponent(jsonString)));
+            // Link exclusivo do cliente - usando a mesma base que funciona
+            const shareLink = `${window.location.origin}${window.location.pathname}?share=${encodedData}`;
+            
+            document.getElementById('shareLink').value = shareLink;
+            document.getElementById('shareInfo').style.display = 'block';
+
+            // Salvar dados localmente também
+            localStorage.setItem(`share_${shareId}`, JSON.stringify(shareData));
+        }
+
+        function revokeShareLink() {
+            const activeShareId = localStorage.getItem('activeShareId');
+            if (activeShareId) {
+                localStorage.removeItem(`share_${activeShareId}`);
+                localStorage.removeItem('activeShareId');
+            }
+            
+            document.getElementById('shareInfo').style.display = 'none';
+            alert('Acesso compartilhado revogado com sucesso. Links existentes não funcionarão mais.');
+        }
+
+        // Enviar acesso ao cliente
+        function sendClientAccess(profileId) {
+            const profile = profiles.find(p => p.id === profileId);
+            if (!profile) return;
+
+            if (!profile.email) {
+                alert('Cliente não possui email cadastrado. Edite o perfil para adicionar um email.');
+                return;
+            }
+
+            // Confirmar envio
+            const confirm = window.confirm(
+                `Enviar link de acesso para:\n\n` +
+                `Cliente: ${profile.nome}\n` +
+                `Email: ${profile.email}\n\n` +
+                `O cliente receberá um email com instruções para acessar seus dados financeiros.\n\n` +
+                `Confirmar envio?`
+            );
+
+            if (!confirm) return;
+
+            // Gerar token de acesso único
+            const accessToken = btoa(`${profileId}_${Date.now()}_${Math.random()}`);
+            
+            // Criar dados do cliente
+            const clientData = {
+                profileId: profileId,
+                profileData: profile,
+                transactions: JSON.parse(localStorage.getItem(`transactions_${profileId}`) || '[]'),
+                cards: JSON.parse(localStorage.getItem(`cards_${profileId}`) || '[]'),
+                budget: JSON.parse(localStorage.getItem(`budget_${profileId}`) || '[]'),
+                accessToken: accessToken,
+                createdAt: new Date().toISOString()
+            };
+
+            // Salvar token para validação futura
+            localStorage.setItem(`client_access_${accessToken}`, JSON.stringify(clientData));
+
+            // Link de acesso do cliente
+            const clientLink = `${window.location.origin}${window.location.pathname}?client_token=${accessToken}`;
+            
+            // Template do email para copiar e enviar manualmente
+            const emailContent = `Assunto: Acesso ao seu Painel Financeiro Pessoal
+
+Olá ${profile.nome},
+
+Seu consultor financeiro liberou o acesso ao seu painel pessoal de controle financeiro.
+
+Para acessar seus dados, clique no link abaixo:
+${clientLink}
+
+Este link é pessoal e intransferível. Apenas você deve ter acesso a ele.
+
+Atenciosamente,
+Seu Consultor Financeiro`;
+
+            // Copiar link para área de transferência
+            navigator.clipboard.writeText(clientLink).then(() => {
+                alert(
+                    `✅ Link de acesso gerado!\n\n` +
+                    `Cliente: ${profile.nome}\n` +
+                    `Email: ${profile.email}\n\n` +
+                    `📋 LINK COPIADO para área de transferência!\n\n` +
+                    `📧 PRÓXIMO PASSO: Envie este link por email, WhatsApp ou SMS para o cliente.\n\n` +
+                    `🔒 Token: ${accessToken.substr(0, 15)}...`
+                );
+                
+                // Mostrar o template do email
+                console.log('Template do email:', emailContent);
+                
+            }).catch(() => {
+                alert(
+                    `✅ Link de acesso gerado!\n\n` +
+                    `Cliente: ${profile.nome}\n` +
+                    `Link: ${clientLink}\n\n` +
+                    `📧 Copie o link acima e envie para o cliente via email, WhatsApp ou SMS.`
+                );
+            });
+
+            // Salvar histórico de acessos enviados
+            const sentAccess = JSON.parse(localStorage.getItem('sent_client_access') || '[]');
+            sentAccess.push({
+                profileId: profileId,
+                profileName: profile.nome,
+                email: profile.email,
+                token: accessToken,
+                sentAt: new Date().toISOString()
+            });
+            localStorage.setItem('sent_client_access', JSON.stringify(sentAccess));
+        }
+
+        // Fechar modal clicando fora
+        window.addEventListener('click', function(event) {
+            const modals = document.querySelectorAll('.modal');
+            modals.forEach(modal => {
+                if (event.target === modal) {
+                    modal.style.display = 'none';
+                }
+            });
+        });
+    </script>
+<script defer="" src="./index_files/vcd15cbe7772f49c399c6a5babf22c1241717689176015" integrity="sha512-ZpsOmlRQV6y907TI0dKBHq9Md29nnaEIPlkf84rnaERnq6zvWvPUqr2ft8M1aS28oN72PdrCzSjY4U6VaAw1EQ==" data-cf-beacon="{&quot;rayId&quot;:&quot;97d1b371bf91ad4a&quot;,&quot;serverTiming&quot;:{&quot;name&quot;:{&quot;cfExtPri&quot;:true,&quot;cfEdge&quot;:true,&quot;cfOrigin&quot;:true,&quot;cfL4&quot;:true,&quot;cfSpeedBrain&quot;:true,&quot;cfCacheStatus&quot;:true}},&quot;version&quot;:&quot;2025.8.0&quot;,&quot;token&quot;:&quot;4edd5f8ec12a48cfa682ab8261b80a79&quot;}" crossorigin="anonymous"></script>
+
+</body></html>
